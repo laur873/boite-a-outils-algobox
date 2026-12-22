@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Algo>
-    <description texte="Résout dans R l'équation ax² + bx + c = 0." courant="VARIABLES" />
+    <description texte="Résout dans R l'équation ax² + bx + c = 0, même si a = 0." courant="VARIABLES" />
     <fonction fctcode="" fctetat="inactif" />
     <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
     <item algoitem="VARIABLES" code="100#declarationsvariables" >
@@ -17,7 +17,28 @@
         <item algoitem="LIRE c" code="2#c#pasliste" />
         <item algoitem="SI (a==0) ALORS" code="6#a==0" >
             <item algoitem="DEBUT_SI" code="7#debutsi" />
-            <item algoitem="AFFICHER &quot;a doit être différent de 0 : ce n'est pas une équation du second degré.&quot;" code="4#a doit être différent de 0 : ce n'est pas une équation du second degré.#1" />
+            <item algoitem="//Si a vaut 0, il reste bx + c = 0" code="19#Si a vaut 0, il reste bx + c = 0" />
+            <item algoitem="SI (b!=0) ALORS" code="6#b!=0" >
+                <item algoitem="DEBUT_SI" code="7#debutsi" />
+                <item algoitem="x1 PREND_LA_VALEUR -c/b" code="5#x1#-c/b#pasliste" />
+                <item algoitem="AFFICHER &quot;Équation du premier degré, solution : &quot;" code="4#Équation du premier degré, solution : #0" />
+                <item algoitem="AFFICHER x1" code="3#x1#1#pasliste" />
+                <item algoitem="FIN_SI" code="8#finsi" />
+                <item algoitem="SINON" code="9#sinon" >
+                    <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                    <item algoitem="SI (c==0) ALORS" code="6#c==0" >
+                        <item algoitem="DEBUT_SI" code="7#debutsi" />
+                        <item algoitem="AFFICHER &quot;Tous les réels sont solutions.&quot;" code="4#Tous les réels sont solutions.#1" />
+                        <item algoitem="FIN_SI" code="8#finsi" />
+                        <item algoitem="SINON" code="9#sinon" >
+                            <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                            <item algoitem="AFFICHER &quot;Aucune solution.&quot;" code="4#Aucune solution.#1" />
+                            <item algoitem="FIN_SINON" code="11#finsinon" />
+                        </item>
+                    </item>
+                    <item algoitem="FIN_SINON" code="11#finsinon" />
+                </item>
+            </item>
             <item algoitem="FIN_SI" code="8#finsi" />
             <item algoitem="SINON" code="9#sinon" >
                 <item algoitem="DEBUT_SINON" code="10#debutsinon" />
