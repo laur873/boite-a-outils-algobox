@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Algo>
+    <description texte="Jeu : retrouver un nombre secret entre 1 et 100 en 7 essais maximum." courant="VARIABLES" />
+    <fonction fctcode="" fctetat="inactif" />
+    <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
+    <item algoitem="VARIABLES" code="100#declarationsvariables" >
+        <item algoitem="secret EST_DU_TYPE NOMBRE" code="1#NOMBRE#secret" />
+        <item algoitem="essai EST_DU_TYPE NOMBRE" code="1#NOMBRE#essai" />
+        <item algoitem="compteur EST_DU_TYPE NOMBRE" code="1#NOMBRE#compteur" />
+    </item>
+    <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo" >
+        <item algoitem="secret PREND_LA_VALEUR floor(random()*100)+1" code="5#secret#floor(random()*100)+1#pasliste" />
+        <item algoitem="compteur PREND_LA_VALEUR 0" code="5#compteur#0#pasliste" />
+        <item algoitem="essai PREND_LA_VALEUR 0" code="5#essai#0#pasliste" />
+        <item algoitem="AFFICHER &quot;Trouve le nombre entre 1 et 100. Tu as 7 essais.&quot;" code="4#Trouve le nombre entre 1 et 100. Tu as 7 essais.#1" />
+        <item algoitem="TANT_QUE (essai!=secret ET compteur&lt;7) FAIRE" code="15#essai!=secret ET compteur&lt;7" >
+            <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque" />
+            <item algoitem="LIRE essai" code="2#essai#pasliste" />
+            <item algoitem="compteur PREND_LA_VALEUR compteur+1" code="5#compteur#compteur+1#pasliste" />
+            <item algoitem="AFFICHER essai" code="3#essai#0#pasliste" />
+            <item algoitem="SI (essai&lt;secret) ALORS" code="6#essai&lt;secret" >
+                <item algoitem="DEBUT_SI" code="7#debutsi" />
+                <item algoitem="AFFICHER &quot; : c'est plus !&quot;" code="4# : c'est plus !#1" />
+                <item algoitem="FIN_SI" code="8#finsi" />
+            </item>
+            <item algoitem="SI (essai&gt;secret) ALORS" code="6#essai&gt;secret" >
+                <item algoitem="DEBUT_SI" code="7#debutsi" />
+                <item algoitem="AFFICHER &quot; : c'est moins !&quot;" code="4# : c'est moins !#1" />
+                <item algoitem="FIN_SI" code="8#finsi" />
+            </item>
+            <item algoitem="SI (essai==secret) ALORS" code="6#essai==secret" >
+                <item algoitem="DEBUT_SI" code="7#debutsi" />
+                <item algoitem="AFFICHER &quot; : gagné !&quot;" code="4# : gagné !#1" />
+                <item algoitem="FIN_SI" code="8#finsi" />
+            </item>
+            <item algoitem="FIN_TANT_QUE" code="17#fintantque" />
+        </item>
+        <item algoitem="SI (essai==secret) ALORS" code="6#essai==secret" >
+            <item algoitem="DEBUT_SI" code="7#debutsi" />
+            <item algoitem="AFFICHER &quot;Nombre d'essais : &quot;" code="4#Nombre d'essais : #0" />
+            <item algoitem="AFFICHER compteur" code="3#compteur#1#pasliste" />
+            <item algoitem="FIN_SI" code="8#finsi" />
+            <item algoitem="SINON" code="9#sinon" >
+                <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                <item algoitem="AFFICHER &quot;Perdu ! Le nombre était &quot;" code="4#Perdu ! Le nombre était #0" />
+                <item algoitem="AFFICHER secret" code="3#secret#1#pasliste" />
+                <item algoitem="FIN_SINON" code="11#finsinon" />
+            </item>
+        </item>
+    </item>
+    <item algoitem="FIN_ALGORITHME" code="102#finalgo" />
+</Algo>
