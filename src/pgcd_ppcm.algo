@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Algo>
+    <description texte="Calcule le PGCD de deux entiers positifs avec l'algorithme d'Euclide, puis en déduit le PPCM." courant="VARIABLES" />
+    <fonction fctcode="" fctetat="inactif" />
+    <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
+    <item algoitem="VARIABLES" code="100#declarationsvariables" >
+        <item algoitem="a EST_DU_TYPE NOMBRE" code="1#NOMBRE#a" />
+        <item algoitem="b EST_DU_TYPE NOMBRE" code="1#NOMBRE#b" />
+        <item algoitem="x EST_DU_TYPE NOMBRE" code="1#NOMBRE#x" />
+        <item algoitem="y EST_DU_TYPE NOMBRE" code="1#NOMBRE#y" />
+        <item algoitem="reste EST_DU_TYPE NOMBRE" code="1#NOMBRE#reste" />
+        <item algoitem="ppcm EST_DU_TYPE NOMBRE" code="1#NOMBRE#ppcm" />
+    </item>
+    <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo" >
+        <item algoitem="LIRE a" code="2#a#pasliste" />
+        <item algoitem="LIRE b" code="2#b#pasliste" />
+        <item algoitem="SI (a&lt;1 OU b&lt;1 OU a!=floor(a) OU b!=floor(b)) ALORS" code="6#a&lt;1 OU b&lt;1 OU a!=floor(a) OU b!=floor(b)" >
+            <item algoitem="DEBUT_SI" code="7#debutsi" />
+            <item algoitem="AFFICHER &quot;Il faut deux entiers strictement positifs.&quot;" code="4#Il faut deux entiers strictement positifs.#1" />
+            <item algoitem="FIN_SI" code="8#finsi" />
+            <item algoitem="SINON" code="9#sinon" >
+                <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                <item algoitem="//On travaille sur des copies pour garder a et b" code="19#On travaille sur des copies pour garder a et b" />
+                <item algoitem="x PREND_LA_VALEUR a" code="5#x#a#pasliste" />
+                <item algoitem="y PREND_LA_VALEUR b" code="5#y#b#pasliste" />
+                <item algoitem="TANT_QUE (y!=0) FAIRE" code="15#y!=0" >
+                    <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque" />
+                    <item algoitem="reste PREND_LA_VALEUR x%y" code="5#reste#x%y#pasliste" />
+                    <item algoitem="x PREND_LA_VALEUR y" code="5#x#y#pasliste" />
+                    <item algoitem="y PREND_LA_VALEUR reste" code="5#y#reste#pasliste" />
+                    <item algoitem="FIN_TANT_QUE" code="17#fintantque" />
+                </item>
+                <item algoitem="ppcm PREND_LA_VALEUR a*b/x" code="5#ppcm#a*b/x#pasliste" />
+                <item algoitem="AFFICHER &quot;PGCD : &quot;" code="4#PGCD : #0" />
+                <item algoitem="AFFICHER x" code="3#x#1#pasliste" />
+                <item algoitem="AFFICHER &quot;PPCM : &quot;" code="4#PPCM : #0" />
+                <item algoitem="AFFICHER ppcm" code="3#ppcm#1#pasliste" />
+                <item algoitem="FIN_SINON" code="11#finsinon" />
+            </item>
+        </item>
+    </item>
+    <item algoitem="FIN_ALGORITHME" code="102#finalgo" />
+</Algo>
