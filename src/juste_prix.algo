@@ -16,22 +16,31 @@
         <item algoitem="TANT_QUE (essai!=secret ET compteur&lt;7) FAIRE" code="15#essai!=secret ET compteur&lt;7" >
             <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque" />
             <item algoitem="LIRE essai" code="2#essai#pasliste" />
-            <item algoitem="compteur PREND_LA_VALEUR compteur+1" code="5#compteur#compteur+1#pasliste" />
             <item algoitem="AFFICHER essai" code="3#essai#0#pasliste" />
-            <item algoitem="SI (essai&lt;secret) ALORS" code="6#essai&lt;secret" >
+            <item algoitem="SI (essai&lt;1 OU essai&gt;100) ALORS" code="6#essai&lt;1 OU essai&gt;100" >
                 <item algoitem="DEBUT_SI" code="7#debutsi" />
-                <item algoitem="AFFICHER &quot; : c'est plus !&quot;" code="4# : c'est plus !#1" />
+                <item algoitem="AFFICHER &quot; : hors limites, cet essai ne compte pas.&quot;" code="4# : hors limites, cet essai ne compte pas.#1" />
                 <item algoitem="FIN_SI" code="8#finsi" />
-            </item>
-            <item algoitem="SI (essai&gt;secret) ALORS" code="6#essai&gt;secret" >
-                <item algoitem="DEBUT_SI" code="7#debutsi" />
-                <item algoitem="AFFICHER &quot; : c'est moins !&quot;" code="4# : c'est moins !#1" />
-                <item algoitem="FIN_SI" code="8#finsi" />
-            </item>
-            <item algoitem="SI (essai==secret) ALORS" code="6#essai==secret" >
-                <item algoitem="DEBUT_SI" code="7#debutsi" />
-                <item algoitem="AFFICHER &quot; : gagné !&quot;" code="4# : gagné !#1" />
-                <item algoitem="FIN_SI" code="8#finsi" />
+                <item algoitem="SINON" code="9#sinon" >
+                    <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                    <item algoitem="compteur PREND_LA_VALEUR compteur+1" code="5#compteur#compteur+1#pasliste" />
+                    <item algoitem="SI (essai&lt;secret) ALORS" code="6#essai&lt;secret" >
+                        <item algoitem="DEBUT_SI" code="7#debutsi" />
+                        <item algoitem="AFFICHER &quot; : c'est plus !&quot;" code="4# : c'est plus !#1" />
+                        <item algoitem="FIN_SI" code="8#finsi" />
+                    </item>
+                    <item algoitem="SI (essai&gt;secret) ALORS" code="6#essai&gt;secret" >
+                        <item algoitem="DEBUT_SI" code="7#debutsi" />
+                        <item algoitem="AFFICHER &quot; : c'est moins !&quot;" code="4# : c'est moins !#1" />
+                        <item algoitem="FIN_SI" code="8#finsi" />
+                    </item>
+                    <item algoitem="SI (essai==secret) ALORS" code="6#essai==secret" >
+                        <item algoitem="DEBUT_SI" code="7#debutsi" />
+                        <item algoitem="AFFICHER &quot; : gagné !&quot;" code="4# : gagné !#1" />
+                        <item algoitem="FIN_SI" code="8#finsi" />
+                    </item>
+                    <item algoitem="FIN_SINON" code="11#finsinon" />
+                </item>
             </item>
             <item algoitem="FIN_TANT_QUE" code="17#fintantque" />
         </item>
