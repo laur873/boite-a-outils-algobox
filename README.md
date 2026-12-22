@@ -18,9 +18,14 @@ Ce projet regroupe cinq petits algorithmes écrits avec AlgoBox. Il sert de supp
 |---|---|---|
 | `nombre_premier.algo` | Dit si un entier est premier, sinon donne son plus petit diviseur | 91 → divisible par 7 |
 | `pgcd_ppcm.algo` | Calcule le PGCD (algorithme d'Euclide) et le PPCM | 48 et 36 → 12 et 144 |
-| `second_degre.algo` | Résout ax² + bx + c = 0 dans R | 1, -5, 6 → 2 et 3 |
-| `statistiques.algo` | Donne la moyenne, le minimum et le maximum d'une série de notes | 12, 15.5, 8, 14 → moyenne 12.375 |
-| `juste_prix.algo` | Jeu : trouver un nombre entre 1 et 100 en 7 essais | |
+| `second_degre.algo` | Résout ax² + bx + c = 0 dans R, même si a = 0 | 1, -5, 6 → 2 et 3 |
+| `statistiques.algo` | Donne la moyenne, la médiane, le minimum et le maximum d'une série de notes | 12, 15.5, 8, 14 → moyenne 12.375, médiane 13 |
+| `juste_prix.algo` | Jeu : trouver un nombre entre 1 et 100 en 7 essais. Une valeur hors limites ne compte pas | |
+
+## Versions
+
+- **v1.0** : première version des cinq algorithmes.
+- **v1.1** : ajout de la médiane, prise en compte du cas a = 0 et contrôle des essais dans le jeu.
 
 ## Technologies
 
