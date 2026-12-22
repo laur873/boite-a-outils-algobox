@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Algo>
+    <description texte="Calcule la moyenne, le minimum et le maximum d'une série de notes." courant="VARIABLES" />
+    <fonction fctcode="" fctetat="inactif" />
+    <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
+    <item algoitem="VARIABLES" code="100#declarationsvariables" >
+        <item algoitem="nb EST_DU_TYPE NOMBRE" code="1#NOMBRE#nb" />
+        <item algoitem="i EST_DU_TYPE NOMBRE" code="1#NOMBRE#i" />
+        <item algoitem="somme EST_DU_TYPE NOMBRE" code="1#NOMBRE#somme" />
+        <item algoitem="moyenne EST_DU_TYPE NOMBRE" code="1#NOMBRE#moyenne" />
+        <item algoitem="mini EST_DU_TYPE NOMBRE" code="1#NOMBRE#mini" />
+        <item algoitem="maxi EST_DU_TYPE NOMBRE" code="1#NOMBRE#maxi" />
+        <item algoitem="notes EST_DU_TYPE LISTE" code="1#LISTE#notes" />
+    </item>
+    <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo" >
+        <item algoitem="LIRE nb" code="2#nb#pasliste" />
+        <item algoitem="SI (nb&lt;1 OU nb!=floor(nb)) ALORS" code="6#nb&lt;1 OU nb!=floor(nb)" >
+            <item algoitem="DEBUT_SI" code="7#debutsi" />
+            <item algoitem="AFFICHER &quot;Il faut au moins une note.&quot;" code="4#Il faut au moins une note.#1" />
+            <item algoitem="FIN_SI" code="8#finsi" />
+            <item algoitem="SINON" code="9#sinon" >
+                <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                <item algoitem="somme PREND_LA_VALEUR 0" code="5#somme#0#pasliste" />
+                <item algoitem="POUR i ALLANT_DE 1 A nb" code="12#i#1#nb" >
+                    <item algoitem="DEBUT_POUR" code="13#debutpour" />
+                    <item algoitem="LIRE notes[i]" code="2#notes#i" />
+                    <item algoitem="somme PREND_LA_VALEUR somme+notes[i]" code="5#somme#somme+notes[i]#pasliste" />
+                    <item algoitem="FIN_POUR" code="14#finpour" />
+                </item>
+                <item algoitem="moyenne PREND_LA_VALEUR somme/nb" code="5#moyenne#somme/nb#pasliste" />
+                <item algoitem="//On part de la première note, puis on compare avec les autres" code="19#On part de la première note, puis on compare avec les autres" />
+                <item algoitem="mini PREND_LA_VALEUR notes[1]" code="5#mini#notes[1]#pasliste" />
+                <item algoitem="maxi PREND_LA_VALEUR notes[1]" code="5#maxi#notes[1]#pasliste" />
+                <item algoitem="POUR i ALLANT_DE 1 A nb" code="12#i#1#nb" >
+                    <item algoitem="DEBUT_POUR" code="13#debutpour" />
+                    <item algoitem="SI (notes[i]&lt;mini) ALORS" code="6#notes[i]&lt;mini" >
+                        <item algoitem="DEBUT_SI" code="7#debutsi" />
+                        <item algoitem="mini PREND_LA_VALEUR notes[i]" code="5#mini#notes[i]#pasliste" />
+                        <item algoitem="FIN_SI" code="8#finsi" />
+                    </item>
+                    <item algoitem="SI (notes[i]&gt;maxi) ALORS" code="6#notes[i]&gt;maxi" >
+                        <item algoitem="DEBUT_SI" code="7#debutsi" />
+                        <item algoitem="maxi PREND_LA_VALEUR notes[i]" code="5#maxi#notes[i]#pasliste" />
+                        <item algoitem="FIN_SI" code="8#finsi" />
+                    </item>
+                    <item algoitem="FIN_POUR" code="14#finpour" />
+                </item>
+                <item algoitem="AFFICHER &quot;Moyenne : &quot;" code="4#Moyenne : #0" />
+                <item algoitem="AFFICHER moyenne" code="3#moyenne#1#pasliste" />
+                <item algoitem="AFFICHER &quot;Minimum : &quot;" code="4#Minimum : #0" />
+                <item algoitem="AFFICHER mini" code="3#mini#1#pasliste" />
+                <item algoitem="AFFICHER &quot;Maximum : &quot;" code="4#Maximum : #0" />
+                <item algoitem="AFFICHER maxi" code="3#maxi#1#pasliste" />
+                <item algoitem="FIN_SINON" code="11#finsinon" />
+            </item>
+        </item>
+    </item>
+    <item algoitem="FIN_ALGORITHME" code="102#finalgo" />
+</Algo>
