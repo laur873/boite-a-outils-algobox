@@ -1,13 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Algo>
-    <description texte="Calcule la moyenne, le minimum et le maximum d'une série de notes." courant="VARIABLES" />
+    <description texte="Calcule la moyenne, la médiane, le minimum et le maximum d'une série de notes." courant="VARIABLES" />
     <fonction fctcode="" fctetat="inactif" />
     <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
     <item algoitem="VARIABLES" code="100#declarationsvariables" >
         <item algoitem="nb EST_DU_TYPE NOMBRE" code="1#NOMBRE#nb" />
         <item algoitem="i EST_DU_TYPE NOMBRE" code="1#NOMBRE#i" />
+        <item algoitem="j EST_DU_TYPE NOMBRE" code="1#NOMBRE#j" />
+        <item algoitem="temp EST_DU_TYPE NOMBRE" code="1#NOMBRE#temp" />
         <item algoitem="somme EST_DU_TYPE NOMBRE" code="1#NOMBRE#somme" />
         <item algoitem="moyenne EST_DU_TYPE NOMBRE" code="1#NOMBRE#moyenne" />
+        <item algoitem="mediane EST_DU_TYPE NOMBRE" code="1#NOMBRE#mediane" />
         <item algoitem="mini EST_DU_TYPE NOMBRE" code="1#NOMBRE#mini" />
         <item algoitem="maxi EST_DU_TYPE NOMBRE" code="1#NOMBRE#maxi" />
         <item algoitem="notes EST_DU_TYPE LISTE" code="1#LISTE#notes" />
@@ -45,8 +48,36 @@
                     </item>
                     <item algoitem="FIN_POUR" code="14#finpour" />
                 </item>
+                <item algoitem="//On trie les notes pour trouver la médiane" code="19#On trie les notes pour trouver la médiane" />
+                <item algoitem="POUR i ALLANT_DE 1 A nb-1" code="12#i#1#nb-1" >
+                    <item algoitem="DEBUT_POUR" code="13#debutpour" />
+                    <item algoitem="POUR j ALLANT_DE 1 A nb-i" code="12#j#1#nb-i" >
+                        <item algoitem="DEBUT_POUR" code="13#debutpour" />
+                        <item algoitem="SI (notes[j]&gt;notes[j+1]) ALORS" code="6#notes[j]&gt;notes[j+1]" >
+                            <item algoitem="DEBUT_SI" code="7#debutsi" />
+                            <item algoitem="temp PREND_LA_VALEUR notes[j]" code="5#temp#notes[j]#pasliste" />
+                            <item algoitem="notes[j] PREND_LA_VALEUR notes[j+1]" code="5#notes#notes[j+1]#j" />
+                            <item algoitem="notes[j+1] PREND_LA_VALEUR temp" code="5#notes#temp#j+1" />
+                            <item algoitem="FIN_SI" code="8#finsi" />
+                        </item>
+                        <item algoitem="FIN_POUR" code="14#finpour" />
+                    </item>
+                    <item algoitem="FIN_POUR" code="14#finpour" />
+                </item>
+                <item algoitem="SI (nb%2==1) ALORS" code="6#nb%2==1" >
+                    <item algoitem="DEBUT_SI" code="7#debutsi" />
+                    <item algoitem="mediane PREND_LA_VALEUR notes[(nb+1)/2]" code="5#mediane#notes[(nb+1)/2]#pasliste" />
+                    <item algoitem="FIN_SI" code="8#finsi" />
+                    <item algoitem="SINON" code="9#sinon" >
+                        <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                        <item algoitem="mediane PREND_LA_VALEUR (notes[nb/2]+notes[nb/2+1])/2" code="5#mediane#(notes[nb/2]+notes[nb/2+1])/2#pasliste" />
+                        <item algoitem="FIN_SINON" code="11#finsinon" />
+                    </item>
+                </item>
                 <item algoitem="AFFICHER &quot;Moyenne : &quot;" code="4#Moyenne : #0" />
                 <item algoitem="AFFICHER moyenne" code="3#moyenne#1#pasliste" />
+                <item algoitem="AFFICHER &quot;Médiane : &quot;" code="4#Médiane : #0" />
+                <item algoitem="AFFICHER mediane" code="3#mediane#1#pasliste" />
                 <item algoitem="AFFICHER &quot;Minimum : &quot;" code="4#Minimum : #0" />
                 <item algoitem="AFFICHER mini" code="3#mini#1#pasliste" />
                 <item algoitem="AFFICHER &quot;Maximum : &quot;" code="4#Maximum : #0" />
