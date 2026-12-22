@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Algo>
+    <description texte="Indique si un entier n est premier. Sinon, affiche son plus petit diviseur." courant="VARIABLES" />
+    <fonction fctcode="" fctetat="inactif" />
+    <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
+    <item algoitem="VARIABLES" code="100#declarationsvariables" >
+        <item algoitem="n EST_DU_TYPE NOMBRE" code="1#NOMBRE#n" />
+        <item algoitem="d EST_DU_TYPE NOMBRE" code="1#NOMBRE#d" />
+        <item algoitem="diviseur EST_DU_TYPE NOMBRE" code="1#NOMBRE#diviseur" />
+    </item>
+    <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo" >
+        <item algoitem="LIRE n" code="2#n#pasliste" />
+        <item algoitem="SI (n&lt;2 OU n!=floor(n)) ALORS" code="6#n&lt;2 OU n!=floor(n)" >
+            <item algoitem="DEBUT_SI" code="7#debutsi" />
+            <item algoitem="AFFICHER &quot;Il faut un entier supérieur ou égal à 2.&quot;" code="4#Il faut un entier supérieur ou égal à 2.#1" />
+            <item algoitem="FIN_SI" code="8#finsi" />
+            <item algoitem="SINON" code="9#sinon" >
+                <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                <item algoitem="//On cherche un diviseur entre 2 et la racine carrée de n" code="19#On cherche un diviseur entre 2 et la racine carrée de n" />
+                <item algoitem="diviseur PREND_LA_VALEUR 0" code="5#diviseur#0#pasliste" />
+                <item algoitem="d PREND_LA_VALEUR 2" code="5#d#2#pasliste" />
+                <item algoitem="TANT_QUE (d*d&lt;=n ET diviseur==0) FAIRE" code="15#d*d&lt;=n ET diviseur==0" >
+                    <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque" />
+                    <item algoitem="SI (n%d==0) ALORS" code="6#n%d==0" >
+                        <item algoitem="DEBUT_SI" code="7#debutsi" />
+                        <item algoitem="diviseur PREND_LA_VALEUR d" code="5#diviseur#d#pasliste" />
+                        <item algoitem="FIN_SI" code="8#finsi" />
+                    </item>
+                    <item algoitem="d PREND_LA_VALEUR d+1" code="5#d#d+1#pasliste" />
+                    <item algoitem="FIN_TANT_QUE" code="17#fintantque" />
+                </item>
+                <item algoitem="AFFICHER n" code="3#n#0#pasliste" />
+                <item algoitem="SI (diviseur==0) ALORS" code="6#diviseur==0" >
+                    <item algoitem="DEBUT_SI" code="7#debutsi" />
+                    <item algoitem="AFFICHER &quot; est un nombre premier.&quot;" code="4# est un nombre premier.#1" />
+                    <item algoitem="FIN_SI" code="8#finsi" />
+                    <item algoitem="SINON" code="9#sinon" >
+                        <item algoitem="DEBUT_SINON" code="10#debutsinon" />
+                        <item algoitem="AFFICHER &quot; n'est pas premier : il est divisible par &quot;" code="4# n'est pas premier : il est divisible par #0" />
+                        <item algoitem="AFFICHER diviseur" code="3#diviseur#1#pasliste" />
+                        <item algoitem="FIN_SINON" code="11#finsinon" />
+                    </item>
+                </item>
+                <item algoitem="FIN_SINON" code="11#finsinon" />
+            </item>
+        </item>
+    </item>
+    <item algoitem="FIN_ALGORITHME" code="102#finalgo" />
+</Algo>
